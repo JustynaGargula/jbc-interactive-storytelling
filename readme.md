@@ -29,12 +29,11 @@ Aplikacja jest dostępna pod adresem: [https://jbc-interactive-storytelling.stre
 ## Struktura projektu
 
 - `main.py` - główny plik aplikacji Streamlit.
-- `utils.py` - plik z funkcjami pomocniczymi do przetwarzania danych, generowania grafu wiedzy i interfejsu użytkownika, a także wszystkich funkcjonalności.
+- `utils/` - folder z plikami z funkcjami do przetwarzania danych, generowania grafu wiedzy i interfejsu użytkownika, a także wszystkich funkcjonalności.
 - `models.py` - plik z klasami reprezentującymi strukturę dokumentów oraz grafu wiedzy i operacje na nim.
 - `requirements.txt` - plik z listą wymaganych bibliotek Python.
 - `data/` - folder zawierający pliki danych (np. plik RIS z metadanymi JBC).
 - `.streamlit/config.toml` - plik dostosowujący styl aplikacji Streamlit.
-- `jupyter_notebooks/` - folder z notatnikami Jupyter używanymi do eksperymentów i analizy danych przed implementacją aplikacji.
 - `locales/` - folder z plikami JSON zawierającymi teksty interfejsu w różnych językach (np. `en.json`, `pl.json`), a także pogrupowane filtry tematyczne.
 - `evaluation_module.py` - moduł do oceny jakości generowanych narracji i osi czasu, ankieta do wypełniania przez użytkowników.
 
