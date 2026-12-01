@@ -256,10 +256,10 @@ def display_whole_filters_sections(page_text_part, dates_range):
 def handle_generating_output(page_text_part, output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, user_query, kg, story_placeholder, second_generate=False):
     is_output = False
     if second_generate:
+        # przy kolejnym generowaniu nie szukamy ponownie danych
         df = st.session_state["df"]
         data = convert_dataframe_to_data(df)
     else:
-        # przy kolejnym generowaniu nie szukamy ponownie danych
         st.session_state["is_data_truncated"] = False
         allowed_documents_amount = 300
         with st.spinner(page_text_part.get("getting_data_spinner_text")):

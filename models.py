@@ -329,3 +329,12 @@ class KnowledgeGraph:
         if not years:
             return (0, 0)
         return (min(years), max(years))
+
+    def get_all_documents(self) -> List[Document]:
+        """
+        Zwraca listę wszystkich dokumentów w grafie wiedzy.
+
+        :return: lista dokumentów
+        :rtype: List[Document]
+        """
+        return list(self.documents.values())

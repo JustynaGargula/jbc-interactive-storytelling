@@ -35,7 +35,7 @@ def display_error(error_code: int, page_text_part: dict, e: Exception):
 
 def convert_data_to_dataframe(data: List[Document]) -> pd.DataFrame:
     """
-    Konwertuje listę dokumentów na DataFrame Pandas do wykorzystania np. w osi czasu.
+    Konwertuje listę dokumentów na DataFrame Pandas do wykorzystania np. w osi czasu i tłumaczy nazwy na angielski (gdy jest ustawiony język na angielski).
 
     :param data: Lista dokumentów do konwersji
     :type data: List[Document]
@@ -51,11 +51,14 @@ def convert_data_to_dataframe(data: List[Document]) -> pd.DataFrame:
         all_polish_types = read_names_from_file("document_types", "pl")
         all_english_subjects = read_names_from_file("subjects", "en")
         all_polish_subjects = read_names_from_file("subjects", "pl")
+        all_english_titles = read_names_from_file("titles", "en")
+        all_polish_titles = read_names_from_file("titles", "pl")
         for doc in data:
             doc_type = translate_names_to_english([doc.type], all_english_types, all_polish_types)[0]
             doc_subjects = ', '.join(translate_names_to_english(remove_duplicates_from_list(doc.subjects), all_english_subjects, all_polish_subjects))
+            doc_title = translate_names_to_english([doc.title], all_english_titles, all_polish_titles)[0]
             timeline_data.append({
-                'title': doc.title,
+                'title': doc_title,
                 'year': doc.year,
                 'date_display': doc.get_date_display(),
                 'subjects': doc_subjects,
@@ -196,11 +199,17 @@ def read_names_from_file(category, language) -> List[str] | dict[str, List[str]]
         with open(file_path, "r", encoding="utf-8") as f:
             for line in f:
                 names.append(line.strip())
+    elif category == "titles":
+        names = []
+        file_path = f"locales/titles_{language}.txt"
+        with open(file_path, "r", encoding="utf-8") as f:
+            for line in f:
+                names.append(line.strip())
     return names
 
 def translate_names_to_polish(names_to_translate: List[str], all_english_names: List[str], all_polish_names: List[str]) -> List[str]:
     """
-    Translates a list of English names to Polish.
+    Finds the corresponding Polish names for a list of English names.
 
     :param names_to_translate: List of English names to translate
     :type names_to_translate: List[str]
@@ -222,7 +231,7 @@ def translate_names_to_polish(names_to_translate: List[str], all_english_names: 
 
 def translate_names_to_english(names_to_translate: List[str], all_english_names: List[str], all_polish_names: List[str]) -> List[str]:
     """
-    Translates a list of Polish names to English.
+    Finds the corresponding English names for a list of Polish names.
 
     :param names_to_translate: List of Polish names to translate
     :type names_to_translate: List[str]
@@ -230,7 +239,7 @@ def translate_names_to_english(names_to_translate: List[str], all_english_names:
     :type all_polish_names: List[str]
     :param all_english_names: List of all English names
     :type all_english_names: List[str]
-    :return: List of translated Polish names
+    :return: List of translated English names
     :rtype: List[str]
     """
     translated_names = []
@@ -242,7 +251,7 @@ def translate_names_to_english(names_to_translate: List[str], all_english_names:
             translated_names.append(name)
     return translated_names
 
-def write_subject_names_to_file(kg: KnowledgeGraph, file_path:str="locales/subjects_pl.txt") -> None:
+def write_subject_names_to_file(kg: KnowledgeGraph, file_path: str="locales/subjects_pl.txt") -> None:
     """
     Writes a list of subject names to a text file.
 
@@ -255,6 +264,20 @@ def write_subject_names_to_file(kg: KnowledgeGraph, file_path:str="locales/subje
     with open(file_path, "w", encoding="utf-8") as f:
         for subject in subjects:
             f.write(subject + "\n")
+
+def write_document_titles_to_file(kg: KnowledgeGraph, file_path: str="locales/titles_pl.txt") -> None:
+    """
+    Writes a list of document titles to a text file.
+
+    :param kg: KnowledgeGraph object containing the document titles
+    :type kg: KnowledgeGraph
+    :param file_path: Path to the output text file
+    :type file_path: str
+    """
+    documents = kg.get_all_documents()
+    with open(file_path, "w", encoding="utf-8") as f:
+        for document in documents:
+            f.write(document.title + "\n")
 
 def remove_duplicates_from_list(str_list: List[str]) -> List[str]:
     list_without_duplicates = []
