@@ -10,7 +10,7 @@ from .general import convert_data_to_dataframe, convert_dataframe_to_data, show_
 from .interactive_story import display_interactive_story, generate_interactive_story_from_data
 from .historical_story import display_historical_story, generate_historical_story_from_data
 from .timeline import display_timeline, generate_timeline, generate_timeline_description
-from .interface_parts import display_additional_documents_checkbox, display_date_range_choice, display_filters_choice, display_result_type_options, display_text_query, display_topics_choice
+from .interface_parts import display_additional_documents_checkbox, display_date_range_choice, display_filters_choice, display_result_type_options, display_text_query, display_subjects_choice
 
 @st.cache_data(show_spinner=False)
 def import_knowledge_graph_from_jsonld_file(jsonld_file: str) -> KnowledgeGraph:
@@ -233,7 +233,7 @@ def display_whole_filters_sections(page_text_part, dates_range):
         with st.container(border=True):
             # podstawowe filtry
             if filters_choice == page_text_part.get("filters_choice_options")[0]:
-                selected_subject_names, fit_type = display_topics_choice(page_text_part, is_advanced_mode_on)
+                selected_subject_names, fit_type = display_subjects_choice(page_text_part, is_advanced_mode_on)
                 selected_date_range = display_date_range_choice(page_text_part, dates_range)
                 user_query = None
 

@@ -169,7 +169,7 @@ def get_markdown_link_list(source_ids: List[str]) -> str:
 def read_names_from_file(category, language) -> List[str] | dict[str, List[str]]:
     """
     Reads names from a text file and returns them as a list.
-    :param category: The category of names to read ("subjects", "grouped_topics" or "document_types")
+    :param category: The category of names to read ("subjects", "grouped_subjects" or "document_types")
     :type category: str
     :param language: The language of the names to read ("pl" or "en")
     :type language: str
@@ -184,9 +184,9 @@ def read_names_from_file(category, language) -> List[str] | dict[str, List[str]]
         with open(file_path, "r", encoding="utf-8") as f:
             for line in f:
                 names.append(line.strip())
-    elif category == "grouped_topics":
+    elif category == "grouped_subjects":
         names = {}
-        file_path = f"locales/grouped_topics_{language}.json"
+        file_path = f"locales/grouped_subjects_{language}.json"
         with open(file_path, "r", encoding="utf-8") as f:
             names = json.load(f)
 
@@ -251,10 +251,10 @@ def write_subject_names_to_file(kg: KnowledgeGraph, file_path:str="locales/subje
     :param file_path: Path to the output text file
     :type file_path: str
     """
-    topics = kg.get_all_subject_names()
+    subjects = kg.get_all_subject_names()
     with open(file_path, "w", encoding="utf-8") as f:
-        for topic in topics:
-            f.write(topic + "\n")
+        for subject in subjects:
+            f.write(subject + "\n")
 
 def remove_duplicates_from_list(str_list: List[str]) -> List[str]:
     list_without_duplicates = []

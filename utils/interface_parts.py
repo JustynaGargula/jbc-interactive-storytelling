@@ -35,14 +35,14 @@ def display_filters_choice(page_text_part):
     st.space("xsmall")
     return filters_choice
 
-def display_topics_choice(page_text_part, is_advanced_mode_on):
+def display_subjects_choice(page_text_part, is_advanced_mode_on):
     if st.session_state.get("language") == "pl":
-        categorized_subject_names = read_names_from_file("grouped_topics", "pl")
+        categorized_subject_names = read_names_from_file("grouped_subjects", "pl")
         selected_subject_names = display_and_collect_subject_filters(page_text_part, categorized_subject_names)
     elif st.session_state.get("language") == "en":
         all_english_subject_names = read_names_from_file("subjects", "en")
         all_polish_subject_names = read_names_from_file("subjects", "pl")
-        categorized_subject_names = read_names_from_file("grouped_topics", "en")
+        categorized_subject_names = read_names_from_file("grouped_subjects", "en")
 
         english_selected_subject_names = display_and_collect_subject_filters(page_text_part, categorized_subject_names)
         st.write("*Notes: The subjects in English were translated by AI and may not be entirely accurate. The subjects in the generated story will be based on the Polish names, but you can select them using their English translations.*")
