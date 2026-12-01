@@ -1,3 +1,4 @@
+import math
 from typing import List, Optional
 
 import pandas as pd
@@ -62,11 +63,31 @@ def generate_timeline(df: pd.DataFrame) -> Optional[px.scatter]:
     # Dostosuj wygląd
     fig.update_traces(marker=dict(size=12, line=dict(width=1, color='white')))
 
+    min_year = int(df['year'].min())
+    max_year = int(df['year'].max())
+    year_range = max_year - min_year
+
+    target_ticks = 8
+    raw_step = max(1, year_range / target_ticks)
+    magnitude = 10 ** math.floor(math.log10(raw_step))
+    normalized = raw_step / magnitude
+
+    if normalized <= 1:
+        step = 1
+    elif normalized <= 2:
+        step = 2
+    elif normalized <= 5:
+        step = 5
+    else:
+        step = 10
+
+    dtick = max(1, int(step * magnitude))
+
     fig.update_layout(
         height=min(700, max(300, 150 + int(total_levels * PX_PER_UNIT))),
         showlegend=True,
         yaxis={'visible': False, 'showticklabels': False, 'range': [-0.5, total_levels]},
-        xaxis={'title': page_text_part.get("year"), 'showgrid': True},
+        xaxis={'title': page_text_part.get("year"), 'showgrid': True, 'dtick': dtick, 'tickformat': '.0f', 'tick0': (min_year // dtick) * dtick, 'range': [min_year - max(1, year_range * 0.05), max_year + max(1, year_range * 0.05)],},
         hovermode='closest',
         clickmode='event+select',
     )
