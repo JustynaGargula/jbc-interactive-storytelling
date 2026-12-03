@@ -143,7 +143,7 @@ def display_and_collect_subject_filters(page_text_part: dict, categorized_subjec
         # Places
         places_names = categorized_subject_names.get("Places", [])
         places_names.sort()
-        selected = st.multiselect(page_text_part.get("subjects_filter_places_label"), places_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="contains", help=page_text_part.get("subjects_filter_places_help_text"))
+        selected = st.multiselect(page_text_part.get("subjects_filter_places_label"), places_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="prefix", help=page_text_part.get("subjects_filter_places_help_text"))
         for subj in selected:
             if subj not in selected_subject_names:
                 selected_subject_names.append(subj)
@@ -151,7 +151,7 @@ def display_and_collect_subject_filters(page_text_part: dict, categorized_subjec
         # Events
         events_names = categorized_subject_names.get("Events", [])
         events_names.sort()
-        selected = st.multiselect(page_text_part.get("subjects_filter_events_label"), events_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="contains", help=page_text_part.get("subjects_filter_events_help_text"))
+        selected = st.multiselect(page_text_part.get("subjects_filter_events_label"), events_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="prefix", help=page_text_part.get("subjects_filter_events_help_text"))
         for subj in selected:
             if subj not in selected_subject_names:
                 selected_subject_names.append(subj)
@@ -159,7 +159,7 @@ def display_and_collect_subject_filters(page_text_part: dict, categorized_subjec
     # People
         people_names = categorized_subject_names.get("People", [])
         people_names.sort()
-        selected = st.multiselect(page_text_part.get("subjects_filter_people_label"), people_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="contains", help=page_text_part.get("subjects_filter_people_help_text"))
+        selected = st.multiselect(page_text_part.get("subjects_filter_people_label"), people_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="prefix", help=page_text_part.get("subjects_filter_people_help_text"))
         for subj in selected:
             if subj not in selected_subject_names:
                 selected_subject_names.append(subj)
@@ -167,7 +167,7 @@ def display_and_collect_subject_filters(page_text_part: dict, categorized_subjec
         # Other
         other_names = categorized_subject_names.get("Other", [])
         other_names.sort()
-        selected = st.multiselect(page_text_part.get("subjects_filter_other_label"), other_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="contains", help=page_text_part.get("subjects_filter_other_help_text"))
+        selected = st.multiselect(page_text_part.get("subjects_filter_other_label"), other_names, placeholder=page_text_part.get("subjects_filter_placeholder"), filter_mode="prefix", help=page_text_part.get("subjects_filter_other_help_text"))
         for subj in selected:
             if subj not in selected_subject_names:
                 selected_subject_names.append(subj)
