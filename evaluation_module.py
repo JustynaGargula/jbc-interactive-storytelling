@@ -20,8 +20,8 @@ def display_all_questions():
         # Wyszukiwanie i filtrowanie treści [zwykłe filtry]
         st.subheader(page_text_part.get("search_and_filtering", {}).get("subheader"))
         st.pills(label=page_text_part.get("search_and_filtering", {}).get("filter_choice_label"), options=options_scale, selection_mode="single", key=keys[0])
-        st.pills(label=page_text_part.get("search_and_filtering", {}).get("topics_list_readability_label"), options=options_scale, selection_mode="single", key=keys[1])
-        st.pills(label=page_text_part.get("search_and_filtering", {}).get("multi_topic_addition_label"), options=options_scale, selection_mode="single", key=keys[2])
+        st.pills(label=page_text_part.get("search_and_filtering", {}).get("subject_list_readability_label"), options=options_scale, selection_mode="single", key=keys[1])
+        st.pills(label=page_text_part.get("search_and_filtering", {}).get("multi_subject_addition_label"), options=options_scale, selection_mode="single", key=keys[2])
         st.pills(label=page_text_part.get("search_and_filtering", {}).get("search_intuitiveness_label"), options=options_scale, selection_mode="single", key=keys[3])
         st.pills(label=page_text_part.get("search_and_filtering", {}).get("usefullness_label"), options=options_scale, selection_mode="single", key=keys[4])
 

@@ -72,6 +72,7 @@ def display_date_range_choice(page_text_part, dates_range):
     return selected_date_range
 
 def display_text_query(page_text_part):
+    st.subheader(page_text_part.get("query_filter_header"))
     user_query = st.text_area(page_text_part.get("query_filter_label"), height=200, placeholder=page_text_part.get("query_filter_placeholder"))
     st.space("xxsmall")
     return user_query
@@ -85,3 +86,30 @@ def display_additional_documents_checkbox(page_text_part, is_advanced_mode_on):
         selected_related = False
 
     return selected_related
+
+def display_recommended_subjects(page_text_part):
+    selected_subject_names, selected_date_range = [], []
+    fit_type, user_query = None, None
+
+    with open("data/recommended_subjects.json", "r", encoding="utf-8") as file:
+        recommended_subjects = json.load(file)
+
+    subject_names_with_ids = {}
+    for subject_key, subject_values in recommended_subjects.items():
+        subject_names_with_ids[subject_key] = subject_values.get(f"name_{st.session_state.get('language')}", "")
+
+    st.subheader(page_text_part.get("recommended_subjects_label"))
+    selected_subject = st.pills(label=page_text_part.get("recommended_subjects_label"), options=list(subject_names_with_ids.values()), selection_mode="single", required=True, help=page_text_part.get("recommended_subjects_help_text"), width="stretch", label_visibility="hidden")
+    st.space("small")
+
+    selected_subject_id = ""
+    for id, name in subject_names_with_ids.items():
+        if name ==selected_subject:
+            selected_subject_id = id
+
+    selected_subject_names = recommended_subjects.get(selected_subject_id, {}).get("subject_names", [])
+    selected_date_range = tuple(recommended_subjects.get(selected_subject_id, {}).get("date_range", []))
+    fit_type = recommended_subjects.get(selected_subject_id, {}).get("fit_type", None)
+    user_query = recommended_subjects.get(selected_subject_id, {}).get("user_query", None)
+
+    return selected_subject_names, selected_date_range, fit_type, user_query

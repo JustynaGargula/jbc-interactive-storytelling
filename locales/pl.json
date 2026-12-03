@@ -71,7 +71,7 @@
         "advanced_mode_label": "Tryb zaawansowany",
         "advanced_mode_help_text": "Włącz tryb zaawansowany, aby mieć dodatkowe opcje filtrowania.",
         "filters_choice_label": "Wybierz, czy chcesz użyć zwykłych filtrów czy zapytania tekstowego:",
-        "filters_choice_options": ["Filtry", "Zapytanie tekstowe"],
+        "filters_choice_options": ["Filtry", "Zapytanie tekstowe", "Polecane tematy"],
         "default_filters_choice": "Filtry",
         "filters_header": "Wybór filtrów do tematu opowieści lub osi czasu",
         "subjects_filter_subheader": "Wybierz jeden lub więcej tematów",
@@ -113,6 +113,7 @@
         "expander_text": "📋 Zobacz dokumenty źródłowe w tabeli",
         "open_document_button": "Otwórz",
         "progress_label": "Jesteś na etapie",
+        "query_filter_header": "Wpisz zapytanie tekstowe",
         "query_filter_label": "Wpisz zapytanie tekstowe, które opisuje temat opowieści lub osi czasu, którą chcesz wygenerować. Możesz uwzględnić w nim konkretne tematy, daty, wydarzenia, osoby itp.",
         "query_filter_placeholder": "Przykładowo możesz wpisać:\n\"Chcę opowieść o teatrze polskim w XIX wieku, uwzględniając różnice na scenach teatrów poszczególnych miast polskich.\"\nlub\n\"Opisz mi polski teatr w XIX wieku, uwzględniając ważne postacie, wydarzenia i miejsca związane z tym tematem\"\n lub\n\"Teatr polski w XIX wieku\"",
         "button_clicked_info": "Kliknięto przycisk. Generowanie wyniku...",
@@ -122,7 +123,9 @@
         "other_output_types_info": " Wygeneruj inny wynik do tych samych filtrów:",
         "ai_generated_content_warning": "*⚠️ **Uwaga:** Wygenerowana opowieść jest tworzona przez sztuczną inteligencję na podstawie ograniczonych danych i może zawierać nieścisłości historyczne. Zawsze sprawdzaj informacje w źródłach historycznych.*",
         "data_truncated_info": "Ze względu na ograniczenia użycia modelu LLM ograniczono liczbę znalezionych dokumentów do",
-        "modal_spinner_text": "Okienko się otwiera... ⏳"
+        "modal_spinner_text": "Okienko się otwiera... ⏳",
+        "recommended_subjects_label": "Wybierz jeden z poniższych tematów:",
+        "recommended_subjects_help_text": "Każdy temat ma przypisane już wybrane filtry, dzięki czemu możesz szybko wygenerować opowieść lub oś czasu na jego podstawie."
     },
     "utils_display_interactive_story": {
         "story_ending": "Koniec opowieści",
@@ -142,8 +145,8 @@
         "search_and_filtering": {
         "subheader": "Wyszukiwanie i filtrowanie treści [zwykłe filtry]",
         "filter_choice_label": "Łatwość wyboru filtrów do tematu opowieści",
-        "topics_list_readability_label": "Czytelność listy tematów",
-        "multi_topic_addition_label": "Łatwość dodawania wielu tematów jednocześnie",
+        "subject_list_readability_label": "Czytelność listy tematów",
+        "multi_subject_addition_label": "Łatwość dodawania wielu tematów jednocześnie",
         "search_intuitiveness_label": "Intuicyjność obecnego systemu wyszukiwania",
         "usefullness_label": "Użyteczność ręcznego wyboru filtrów"
         },

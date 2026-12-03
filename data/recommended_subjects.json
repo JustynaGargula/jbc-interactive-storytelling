@@ -1,0 +1,44 @@
+{
+    "IIWW": {
+        "name_pl": "II Wojna Światowa",
+        "name_en": "World War II",
+        "subject_names": ["II wojna światowa (1939-1945)", "Armia Krajowa. Biuro Informacji i Propagandy. Samodzielny Podwydział „N”", "powstanie warszawskie (1944)"],
+        "date_range": [1939, 1945],
+        "user_qury": "Opowiedz o II Wojnie Światowej. Przedstaw ważne wydarzenia w skali światowej lub polskiej. Opowiedz też o wpływie lub przebiegu wojny na jakieś konkretne miejsce, osoby lub społeczność.",
+        "fit_type": "or"
+    },
+    "theater_XIX_century_pl": {
+        "name_pl": "Teatr w XIX wieku w Polsce",
+        "name_en": "19th century theater in Poland",
+        "subject_names": ["teatr polski 19 w.", "Teatr Łódzki (Polska)", "Krakowski Teatr Powszechny", "Teatr Polski (Kraków)", "Teatr Krakowski 19 w.", "teatr 19 w.", "Teatr Ludowy (Kraków)", "Teatr im. Juliusza Słowackiego w Krakowie", "Polski Teatr Akademicki UJ", "teatr amatorski", "Teatr Letni w ogródku Hotelu Warszawskiego", "Teatr Lubelski (Polska)", "Teatr Polski (Nowy Sącz)", "programy teatralne"],
+        "date_range": [1801, 1900],
+        "user_qury": "Opowiedz o teatrze w XIX wieku w Polsce. Jakie przedstawienia były popularne w tym okresie? Jak wyglądały teatry i jakie były ich funkcje społeczne? Opowiedz o znanych aktorach, reżyserach lub dramatopisarzach z tego okresu.",
+        "fit_type": "or"
+    },
+    "theater_XX_century_pl": {
+        "name_pl": "Teatr w XX wieku w Polsce",
+        "name_en": "20th century theater in Poland",
+        "subject_names": ["teatr 20 w.", "Teatr Łódzki (Polska)", "Krakowski Teatr Powszechny", "Teatr Polski (Kraków)", "Teatr Ludowy (Kraków)", "Teatr im. Juliusza Słowackiego w Krakowie", "Polski Teatr Akademicki UJ", "teatr amatorski", "Teatr Letni w ogródku Hotelu Warszawskiego", "Teatr Lubelski (Polska)", "Teatr Polski (Nowy Sącz)", "programy teatralne"],
+        "date_range": [1901, 2000],
+        "user_qury": "Opowiedz o teatrze w XX wieku w Polsce. Jakie przedstawienia były popularne w tym okresie? Jak wyglądały teatry i jakie były ich funkcje społeczne? Opowiedz o znanych aktorach, reżyserach lub dramatopisarzach z tego okresu.",
+        "fit_type": "or"
+    },
+    "jagiellonian_university": {
+        "name_pl": "Uniwersytet Jagielloński",
+        "name_en": "Jagiellonian University",
+        "subject_names": ["Uniwersytet Jagielloński w Krakowie", "Biblioteka Jagiellońska", "Polski Teatr Akademicki UJ"],
+        "date_range": [1801, 2000],
+        "user_qury": "Opowiedz o Uniwersytecie Jagiellońskim w XIX i XX wieku. Jakie były jego najważniejsze osiągnięcia naukowe i kulturalne? Opowiedz o znanych profesorach, studentach lub wydarzeniach związanych z uniwersytetem w tym okresie.",
+        "fit_type": "or"
+    },
+
+    "newspapers": {
+        "name_pl": "Prasa i książki w XIX i XX wieku",
+        "name_en": "Newspapers and books in the 19th and 20th centuries",
+        "subject_names": ["czasopisma 19 w.", "czasopisma regionalne", "czasopisma polskie 20 w.", "książki 19 w.", "Księgarnia G. Gebethnera i Sp.", "Księgarnia Wilhelma Zukerkandla", "księgarstwo", "redaktorzy"],
+        "date_range": [1801, 2000],
+        "user_qury": "Opowiedz o prasie i książkach w XIX i XX wieku w Polsce. Jak wyglądała prasa i jakie były jej funkcje społeczne? O czym pisano w tym okresie?",
+        "fit_type": "or"
+    }
+
+}

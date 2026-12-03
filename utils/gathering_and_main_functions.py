@@ -10,7 +10,7 @@ from .general import convert_data_to_dataframe, convert_dataframe_to_data, show_
 from .interactive_story import display_interactive_story, generate_interactive_story_from_data
 from .historical_story import display_historical_story, generate_historical_story_from_data
 from .timeline import display_timeline, generate_timeline, generate_timeline_description
-from .interface_parts import display_additional_documents_checkbox, display_date_range_choice, display_filters_choice, display_result_type_options, display_text_query, display_subjects_choice
+from .interface_parts import display_additional_documents_checkbox, display_date_range_choice, display_filters_choice, display_recommended_subjects, display_result_type_options, display_text_query, display_subjects_choice
 
 @st.cache_data(show_spinner=False)
 def import_knowledge_graph_from_jsonld_file(jsonld_file: str) -> KnowledgeGraph:
@@ -244,6 +244,9 @@ def display_whole_filters_sections(page_text_part, dates_range):
                 fit_type = None
                 selected_date_range = []
 
+            elif filters_choice == page_text_part.get("filters_choice_options")[2]:
+                selected_subject_names, selected_date_range, fit_type, user_query = display_recommended_subjects(page_text_part)
+
         # wspólne opcje
         selected_related = display_additional_documents_checkbox(page_text_part, is_advanced_mode_on)
 
@@ -263,7 +266,7 @@ def handle_generating_output(page_text_part, output_type, story_depth, choices_p
         st.session_state["is_data_truncated"] = False
         allowed_documents_amount = 300
         with st.spinner(page_text_part.get("getting_data_spinner_text")):
-            if filters_choice == page_text_part.get("filters_choice_options")[0]:
+            if filters_choice == page_text_part.get("filters_choice_options")[0] or filters_choice == page_text_part.get("filters_choice_options")[2]:
                 data = get_data_based_on_selected_filters(
                     selected_subject_names,
                     selected_date_range,
