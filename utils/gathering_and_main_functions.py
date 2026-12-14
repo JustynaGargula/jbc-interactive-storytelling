@@ -201,6 +201,8 @@ def display_interface_main_part(dates_range: tuple, kg: KnowledgeGraph):
 
         if df is not None or not df.empty:
             st.space("small")
+            if st.session_state.get("language") == "en":
+                st.write("*Note: Document titles were translated by AI and may not be entirely accurate*")
             with st.expander(page_text_part.get("expander_text")):
                 for idx, row in df.iterrows():
                     col1, col2, col3 = st.columns([3, 1, 1])
