@@ -127,7 +127,10 @@
         "data_truncated_info": "Due to LLM model usage limits amount of found documents was truncated to",
         "modal_spinner_text": "Modal is opening... ⏳",
         "recommended_subjects_label": "Choose one of the following subjects:",
-        "recommended_subjects_help_text": "Each subject has pre-selected filters, allowing you to quickly generate a story or timeline based on it."
+        "recommended_subjects_help_text": "Each subject has pre-selected filters, allowing you to quickly generate a story or timeline based on it.",
+        "recommended_subjects_part_1": "Included subject names in metadata",
+        "recommended_subjects_part_2": "Search date range",
+        "recommended_subjects_part_3": "Attached query for LLM"
     },
     "utils_display_interactive_story": {
         "story_ending": "The end of the story",

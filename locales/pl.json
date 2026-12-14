@@ -127,7 +127,10 @@
         "data_truncated_info": "Ze względu na ograniczenia użycia modelu LLM ograniczono liczbę znalezionych dokumentów do",
         "modal_spinner_text": "Okienko się otwiera... ⏳",
         "recommended_subjects_label": "Wybierz jeden z poniższych tematów:",
-        "recommended_subjects_help_text": "Każdy temat ma przypisane już wybrane filtry, dzięki czemu możesz szybko wygenerować opowieść lub oś czasu na jego podstawie."
+        "recommended_subjects_help_text": "Każdy temat ma przypisane już wybrane filtry, dzięki czemu możesz szybko wygenerować opowieść lub oś czasu na jego podstawie.",
+        "recommended_subjects_part_1": "Uwzględnione nazwy tematów w metadanych",
+        "recommended_subjects_part_2": "Przeszukiwany zakres dat",
+        "recommended_subjects_part_3": "Dołączone zapytanie dla LLMa"
     },
     "utils_display_interactive_story": {
         "story_ending": "Koniec opowieści",

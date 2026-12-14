@@ -2,7 +2,7 @@ import json
 
 import streamlit as st
 
-from .general import read_names_from_file, translate_names_to_polish
+from .general import read_names_from_file, translate_names_to_english, translate_names_to_polish
 from .filtering_data import display_and_collect_subject_filters
 
 def display_result_type_options(page_text_part: str, is_advanced_mode_on: bool):
@@ -92,16 +92,24 @@ def display_additional_documents_checkbox(page_text_part, is_advanced_mode_on):
 def display_recommended_subjects(page_text_part):
     selected_subject_names, selected_date_range = [], []
     fit_type, user_query = None, None
+    page_language = st.session_state.get("language")
 
     with open("data/recommended_subjects.json", "r", encoding="utf-8") as file:
         recommended_subjects = json.load(file)
 
     subject_names_with_ids = {}
     for subject_key, subject_values in recommended_subjects.items():
-        subject_names_with_ids[subject_key] = subject_values.get(f"name_{st.session_state.get('language')}", "")
+        subject_names_with_ids[subject_key] = subject_values.get(f"name_{page_language}", "")
 
     st.subheader(page_text_part.get("recommended_subjects_label"))
     selected_subject = st.pills(label=page_text_part.get("recommended_subjects_label"), options=list(subject_names_with_ids.values()), selection_mode="single", required=True, help=page_text_part.get("recommended_subjects_help_text"), width="stretch", label_visibility="hidden")
+    cols = st.columns(len(subject_names_with_ids), wrap=False, gap=None)
+    for col, subject_id in zip(cols, subject_names_with_ids.keys()):
+        tooltip = create_recommended_subject_tooltip(recommended_subjects.get(subject_id), page_text_part, page_language)
+        with col:
+            with st.popover("❔"):
+                st.write(tooltip)
+
     st.space("small")
 
     selected_subject_id = ""
@@ -112,6 +120,20 @@ def display_recommended_subjects(page_text_part):
     selected_subject_names = recommended_subjects.get(selected_subject_id, {}).get("subject_names", [])
     selected_date_range = tuple(recommended_subjects.get(selected_subject_id, {}).get("date_range", []))
     fit_type = recommended_subjects.get(selected_subject_id, {}).get("fit_type", None)
-    user_query = recommended_subjects.get(selected_subject_id, {}).get("user_query", None)
+    user_query = recommended_subjects.get(selected_subject_id, {}).get(f"user_query_{page_language}", None)
 
     return selected_subject_names, selected_date_range, fit_type, user_query
+
+def create_recommended_subject_tooltip(subject_info: dict, page_text_part: dict, page_language: str)->str:
+    tooltip = ""
+    tooltip += f"{page_text_part.get('recommended_subjects_part_1')}:\n"
+    subject_names = subject_info.get("subject_names")
+    if page_language == "en":
+        subject_names = translate_names_to_english(subject_names, read_names_from_file("subjects", "en"), read_names_from_file("subjects", "pl"))
+    for subject in subject_names:
+        tooltip += f"- {subject}\n"
+    dates=subject_info.get("date_range")
+    tooltip += f"\n{page_text_part.get('recommended_subjects_part_2')}: {dates[0]}-{dates[1]}\n\n"
+    tooltip += f"{page_text_part.get('recommended_subjects_part_3')}: "
+    tooltip += f"*{subject_info.get(f'user_query_{page_language}')}*"
+    return tooltip
