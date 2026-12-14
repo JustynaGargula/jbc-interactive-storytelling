@@ -93,6 +93,8 @@
         "timeline": "Timeline",
         "related_documents_label": "Include additional documents",
         "related_documents_help_text": "Choose this option to include documents that are related to the selected subjects or dates, but do not directly match the filter criteria. This is useful if the application has found few documents matching the criteria, and you want to extend the scope of data used for generating the story or timeline.",
+        "max_related_documents_label": "Maximum number of additional documents",
+        "max_related_documents_help_text": "Choose the maximum number of additional documents to include, if such documents are found in the document database.",
         "generate_button_label": "Generate",
         "getting_data_spinner_text": "Finding matching documents... ⏳",
         "historical_story": "Historical Story",

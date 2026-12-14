@@ -78,14 +78,16 @@ def display_text_query(page_text_part):
     return user_query
 
 def display_additional_documents_checkbox(page_text_part, is_advanced_mode_on):
+    max_docs_number = 10
     if is_advanced_mode_on:
-        selected_related = st.checkbox(page_text_part.get("related_documents_label"),
-            help=page_text_part.get("related_documents_help_text"))
+        with st.container(border=None, horizontal=True, vertical_alignment="center"):
+            selected_related = st.checkbox(page_text_part.get("related_documents_label"),
+                help=page_text_part.get("related_documents_help_text"))
+            max_docs_number = st.number_input(page_text_part.get("max_related_documents_label"), min_value=1, max_value=100, value=10, step=1, help=page_text_part.get("max_related_documents_help_text"), width=150)
         st.space("xxsmall")
     else:
         selected_related = False
-
-    return selected_related
+    return selected_related, max_docs_number
 
 def display_recommended_subjects(page_text_part):
     selected_subject_names, selected_date_range = [], []

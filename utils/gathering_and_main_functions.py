@@ -122,7 +122,7 @@ def display_interface_main_part(dates_range: tuple, kg: KnowledgeGraph):
     """
     page_text_part = st.session_state["page_text"].get("utils_display_interface_main_part")
 
-    output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, generate_button, user_query = display_whole_filters_sections(page_text_part, dates_range)
+    output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, max_docs_number, generate_button, user_query = display_whole_filters_sections(page_text_part, dates_range)
 
     story_placeholder = st.empty()
     is_output = False
@@ -142,12 +142,12 @@ def display_interface_main_part(dates_range: tuple, kg: KnowledgeGraph):
 
     # generowanie
     if generate_button:
-        is_output, df = handle_generating_output(page_text_part, output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, user_query, kg, story_placeholder)
+        is_output, df = handle_generating_output(page_text_part, output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, max_docs_number, user_query, kg, story_placeholder)
         st.session_state["other_output_type"] = None
 
     # gnerowanie z przycisku pod wynikiem
     if st.session_state.get("second_generate"):
-        is_output, df = handle_generating_output(page_text_part, st.session_state["other_output_type"], story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, user_query, kg, story_placeholder, second_generate=True)
+        is_output, df = handle_generating_output(page_text_part, st.session_state["other_output_type"], story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, max_docs_number, user_query, kg, story_placeholder, second_generate=True)
 
     # wyświetlanie interaktywnej opowieści
     if st.session_state.get("interactive_story"):
@@ -250,15 +250,15 @@ def display_whole_filters_sections(page_text_part, dates_range):
                 selected_subject_names, selected_date_range, fit_type, user_query = display_recommended_subjects(page_text_part)
 
         # wspólne opcje
-        selected_related = display_additional_documents_checkbox(page_text_part, is_advanced_mode_on)
+        selected_related, max_docs_number = display_additional_documents_checkbox(page_text_part, is_advanced_mode_on)
 
         with st.container(horizontal_alignment="center"):
             button_status_placeholder = st.empty()
             generate_button = st.form_submit_button(page_text_part.get("generate_button_label"), on_click=show_button_status, args=(button_status_placeholder, page_text_part.get("button_clicked_info"),), type="primary", width=350)
 
-    return output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, generate_button, user_query
+    return output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, max_docs_number, generate_button, user_query
 
-def handle_generating_output(page_text_part, output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, user_query, kg, story_placeholder, second_generate=False):
+def handle_generating_output(page_text_part, output_type, story_depth, choices_per_chapter, filters_choice, selected_subject_names, fit_type, selected_date_range, selected_related, max_docs_number, user_query, kg, story_placeholder, second_generate=False):
     is_output = False
     if second_generate:
         # przy kolejnym generowaniu nie szukamy ponownie danych
@@ -273,11 +273,12 @@ def handle_generating_output(page_text_part, output_type, story_depth, choices_p
                     selected_subject_names,
                     selected_date_range,
                     selected_related,
+                    max_docs_number,
                     kg,
                     fit_type=fit_type
                 )
             elif filters_choice == page_text_part.get("filters_choice_options")[1]:
-                data = get_data_based_on_text_query(user_query, kg, selected_related)
+                data = get_data_based_on_text_query(user_query, kg, selected_related, max_docs_number)
             if not data:
                 if fit_type == "or":
                     st.warning(page_text_part.get("no_documents_warning"))

@@ -95,7 +95,7 @@ def get_documents_from_filters_and_related(knowledge_graph: KnowledgeGraph, year
     return selected_docs + related_docs
 
 
-def get_data_based_on_selected_filters(selected_subject_names: list, selected_date_range: tuple, selected_related: bool, kg: KnowledgeGraph, fit_type: Optional[str] = "or") -> List[Document]:
+def get_data_based_on_selected_filters(selected_subject_names: list, selected_date_range: tuple, selected_related: bool, max_docs_number: int, kg: KnowledgeGraph, fit_type: Optional[str] = "or") -> List[Document]:
     """
     Zwraca dokumenty pasujące do wybranych filtrów.
 
@@ -105,6 +105,8 @@ def get_data_based_on_selected_filters(selected_subject_names: list, selected_da
     :type selected_date_range: tuple
     :param selected_related: Czy uwzględniać powiązane dokumenty
     :type selected_related: bool
+    :param max_docs_number: Maksymalna liczba dodatkowych dokumentów do zwrócenia
+    :type max_docs_number: int
     :param kg: Graf wiedzy
     :type kg: KnowledgeGraph
     :return: Lista dokumentów pasujących do filtrów
@@ -124,7 +126,8 @@ def get_data_based_on_selected_filters(selected_subject_names: list, selected_da
             kg,
             years,
             selected_subject_names,
-            fit_type=fit_type
+            fit_type=fit_type,
+            max_related=max_docs_number
         )
     else:
         data = get_documents_from_filters(
@@ -173,7 +176,7 @@ def display_and_collect_subject_filters(page_text_part: dict, categorized_subjec
                 selected_subject_names.append(subj)
     return selected_subject_names
 
-def get_data_based_on_text_query(query: str, kg: KnowledgeGraph, selected_related: bool) -> List[Document]:
+def get_data_based_on_text_query(query: str, kg: KnowledgeGraph, selected_related: bool, max_docs_number: int) -> List[Document]:
     """
     Zwraca dokumenty pasujące do zapytania tekstowego.
 
@@ -183,6 +186,8 @@ def get_data_based_on_text_query(query: str, kg: KnowledgeGraph, selected_relate
     :type kg: KnowledgeGraph
     :param selected_related: Czy uwzględniać powiązane dokumenty
     :type selected_related: bool
+    :param max_docs_number: Maksymalna liczba dodatkowych dokumentów do zwrócenia
+    :type max_docs_number: int
     :return: Lista dokumentów pasujących do zapytania tekstowego
     :rtype: List[Document]
     """
@@ -204,6 +209,7 @@ def get_data_based_on_text_query(query: str, kg: KnowledgeGraph, selected_relate
                 selected_subject_names,
                 selected_date_range,
                 selected_related,
+                max_docs_number,
                 kg
             )
             return documents
