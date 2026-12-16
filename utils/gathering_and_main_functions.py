@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from typing import List
 import streamlit as st
+from evaluation_module import display_feedback_form, handle_feedback_submission
 from models import Document, KnowledgeGraph, Relation, Subject
 from .downloading_data_and_creating_graph import build_kg_from_rdf, create_graph, export_kg_to_jsonld, get_ids, get_rdfs, save_jsonld_to_file, save_rdfs_to_file
 from .filtering_data import get_data_based_on_selected_filters, get_data_based_on_text_query
@@ -215,6 +216,12 @@ def display_interface_main_part(dates_range: tuple, kg: KnowledgeGraph):
                         if row['url']:
                             st.link_button(page_text_part.get("open_document_button"), row['url'], width="stretch")
                     st.divider()
+
+    # formularz do oceny aplikacji i informacji zwrotnej od użytkownika
+    st.space("xxlarge")
+    rating, type, comment, submit_button = display_feedback_form()
+    handle_feedback_submission(rating, type, comment, submit_button)
+
 
 def display_whole_filters_sections(page_text_part, dates_range):
     global user_query

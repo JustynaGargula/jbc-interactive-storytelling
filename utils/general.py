@@ -4,6 +4,8 @@ import uuid
 import pandas as pd
 import streamlit as st
 from models import Document, KnowledgeGraph
+import gspread
+from google.oauth2.service_account import Credentials
 
 def print_llm_usage(
         provider: str,
@@ -285,3 +287,15 @@ def remove_duplicates_from_list(str_list: List[str]) -> List[str]:
         if item not in list_without_duplicates:
             list_without_duplicates.append(item)
     return list_without_duplicates
+
+def get_spreadsheet_with_auth(spreadsheet_var_name: str):
+    creds = Credentials.from_service_account_info(
+    st.secrets["gcp_service_account"],
+    scopes=[
+        "https://www.googleapis.com/auth/spreadsheets",
+        "https://www.googleapis.com/auth/drive",
+    ],
+    )
+    client = gspread.authorize(creds)
+    sheet = client.open_by_url(st.secrets["connections"]["gsheets"][spreadsheet_var_name]).sheet1
+    return sheet

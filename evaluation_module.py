@@ -1,8 +1,6 @@
 import streamlit as st
-import gspread
-from google.oauth2.service_account import Credentials
 from datetime import datetime
-from utils.general import get_or_create_session_id
+from utils.general import get_or_create_session_id, get_spreadsheet_with_auth
 
 keys = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "m1", "m2"]
 options_scale = ["1", "2", "3", "4", "5"]
@@ -107,15 +105,7 @@ def save_evaluation() -> None:
     current_timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     # Authorize and connect to Google Sheets
-    creds = Credentials.from_service_account_info(
-        st.secrets["gcp_service_account"],
-        scopes=[
-            "https://www.googleapis.com/auth/spreadsheets",
-            "https://www.googleapis.com/auth/drive",
-        ],
-    )
-    client = gspread.authorize(creds)
-    sheet = client.open_by_url(st.secrets["connections"]["gsheets"]["spreadsheet"]).sheet1
+    sheet = get_spreadsheet_with_auth("spreadsheet")
 
     # Construct the data row.
     # Index 0: Timestamp (Column A)
@@ -127,3 +117,39 @@ def save_evaluation() -> None:
     sheet.append_row(row)
 
     st.success(page_text_part.get("messages", {}).get("success_thank_you"))
+
+def display_feedback_form():
+    """ Displays a feedback form for users to submit their feedback.
+        :return: Tuple containing rating, type, comment, and submit_button values.
+    """
+    with st.form(key="feedback_form", clear_on_submit=True):
+        st.subheader("Wyślij nam informację zwrotną")
+        st.caption("Jak oceniasz aplikację?", help="Możesz ocenić aplikację klikając na jedną z twarzy poniżej. Twarz po lewej stronie oznacza najniższą ocenę, a twarz po prawej stronie oznacza najwyższą ocenę.")
+        rating = st.feedback("faces")
+        type = st.selectbox("Wybierz typ odpowiedzi", ["Opis wrażeń", "Zgłoszenie problemu", "Sugestia ulepszenia", "Mieszana", "Inne"], filter_mode=None)
+        comment = st.text_area("Tu możesz opisać swoje wrażenia, zgłosić problemy itd.")
+        submit_button = st.form_submit_button("Wyślij")
+    return rating, type, comment, submit_button
+
+def handle_feedback_submission(rating: int, type: str, comment: str, submit_button: bool):
+    """ Handles the submission of feedback form data to Google Sheets.
+        :param rating: User's rating of the application.
+        :param type: Type of feedback provided by the user.
+        :param comment: User's comment about the application.
+        :param submit_button: The submit button for the feedback form.
+    """
+
+    if submit_button:
+        try:
+            session_id = get_or_create_session_id()
+            current_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            sheet = get_spreadsheet_with_auth("feedback_spreadsheet")
+
+            row = [session_id, current_date, rating+1, type, comment]
+            sheet.append_row(row)
+
+        except Exception as e:
+            print(f"Error while submitting feedback: {e}")
+            st.error("Wystąpił błąd podczas przesyłania opinii. Proszę spróbować ponownie.")
+        else:
+            st.success("Dziękujemy za przesłanie opinii!")
